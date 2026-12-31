@@ -218,6 +218,10 @@ header .lang a,header .lang span{padding:4px 7px!important;font-size:11px!import
 .client-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#1ABC9C;flex:none}
 .client-pill:nth-child(even)::before{background:#F28C28}
 @media (max-width:760px){.client-pill{padding:9px 17px;font-size:14px}}
+
+/* raw hero video: no native play/seek controls, no PiP/fullscreen buttons */
+#top video{pointer-events:none}
+#top video::-webkit-media-controls,#top video::-webkit-media-controls-enclosure,#top video::-webkit-media-controls-panel,#top video::-webkit-media-controls-play-button,#top video::-webkit-media-controls-start-playback-button,#top video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
 </style>
 </helmet>
 <div ref="{{rootRef}}" style="font-family:'IBM Plex Sans Arabic','Inter',sans-serif;color:#2E333B;background:#FBF8F2;width:100%">
@@ -324,7 +328,7 @@ header .lang a,header .lang span{padding:4px 7px!important;font-size:11px!import
 
 <!-- HERO -->
 <section id="top" style="color:#FFFFFF;position:relative;height:880px;background:#2E333B;overflow:hidden">
-<video key="{{heroKey}}" src="{{heroSrc}}" poster="{{heroPoster}}" autoplay="" muted="" playsinline="" onEnded="{{heroNext}}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+<video key="{{heroKey}}" src="{{heroSrc}}" poster="{{heroPoster}}" autoplay="" muted="" playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" onEnded="{{heroNext}}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></video>
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(270deg,rgba(38,42,49,.88) 0%,rgba(38,42,49,.62) 40%,rgba(26,188,156,.18) 100%)"></div>
 <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(60% 70% at 10% 90%,rgba(26,188,156,.38) 0%,rgba(26,188,156,0) 60%),radial-gradient(40% 50% at 95% 5%,rgba(242,140,40,.25) 0%,rgba(242,140,40,0) 60%)"></div>
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,42,49,.5) 0%,rgba(38,42,49,0) 28%,rgba(38,42,49,0) 72%,rgba(38,42,49,.7) 100%)"></div>
