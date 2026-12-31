@@ -111,8 +111,8 @@ html,body{overflow-x:clip}
 </div>
 </header>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
-<div onClick="{{closeMenu}}" style="position:fixed;inset:0;z-index:60;background:rgba(20,24,30,.55);backdrop-filter:blur(3px)"></div>
-<nav aria-label="القائمة" class="drawer" style="position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(82vw,330px);background:#6B7280;color:#FFFFFF;display:flex;flex-direction:column;padding:18px 18px 26px;box-shadow:-20px 0 50px rgba(0,0,0,.35);border-radius:26px 0 0 26px;overflow-y:auto;text-align:right">
+<div onClick="{{closeMenu}}" style="position:fixed;top:0;right:0;left:0;height:100vh;height:100lvh;z-index:60;background:rgba(20,24,30,.55);backdrop-filter:blur(3px)"></div>
+<nav aria-label="القائمة" class="drawer" style="position:fixed;top:0;right:0;height:100vh;height:100lvh;box-sizing:border-box;z-index:61;width:min(calc(82vw + 36px),366px);background:#6B7280;color:#FFFFFF;display:flex;flex-direction:column;padding:18px 18px calc(26px + env(safe-area-inset-bottom,0px));box-shadow:-20px 0 50px rgba(0,0,0,.35);border-radius:26px 0 0 0;overflow-y:auto;text-align:right">
 <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.15)">
 <img src="media/logo-white-text.svg" alt="أكوا زين" style="height:46px;width:auto">
 <button type="button" onClick="{{closeMenu}}" aria-label="إغلاق القائمة" style="width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#FFFFFF;font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer">✕</button>
