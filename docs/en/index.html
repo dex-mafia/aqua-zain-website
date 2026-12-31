@@ -94,6 +94,12 @@ footer a:hover,header nav a:hover{color:#F28C28}
 
 /* fix: white edge on the left (header overflowed between 761-1023px, RTL pushed page sideways) */
 html,body{overflow-x:clip}
+/* anchor navigation like the old site: smooth scroll, section title clear of sticky header */
+html{scroll-behavior:smooth}
+[id]:not(#top){scroll-margin-top:104px}
+@media (max-width:1023px){[id]:not(#top){scroll-margin-top:84px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 @media (max-width:1023px){.hide-sm{display:none!important}.show-sm{display:flex!important}.lang a{padding:6px 9px!important}header .wrap{height:72px!important;padding:0 20px}header img{height:52px!important}}
 @media (max-width:400px){footer span[style*="gap:18px"]{flex-wrap:wrap}header .wrap{padding:0 12px!important;gap:6px!important}header img{height:44px!important}.lang a,.lang span{padding:5px 7px!important;font-size:12px!important}}
 /* fix: blog card title clipping + studio unit */
@@ -222,6 +228,13 @@ header .lang a,header .lang span{padding:4px 7px!important;font-size:11px!import
 /* raw hero video: no native play/seek controls, no PiP/fullscreen buttons */
 #top video{pointer-events:none}
 #top video::-webkit-media-controls,#top video::-webkit-media-controls-enclosure,#top video::-webkit-media-controls-panel,#top video::-webkit-media-controls-play-button,#top video::-webkit-media-controls-start-playback-button,#top video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
+
+/* scroll lock: while any overlay (photo lightbox, all-works page, search, menu) is open,
+   the page underneath must not scroll or rubber-band behind it */
+html.az-locked{overflow:hidden!important;overscroll-behavior:none}
+body.az-locked{position:fixed;left:0;right:0;width:100%;box-sizing:border-box;overflow:hidden!important;overscroll-behavior:none}
+[role="dialog"],.drawer{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+[role="dialog"] img{-webkit-user-drag:none;user-select:none}
 </style>
 </helmet>
 <div ref="{{rootRef}}" style="font-family:'IBM Plex Sans Arabic','Inter',sans-serif;color:#2E333B;background:#FBF8F2;width:100%">
@@ -241,7 +254,7 @@ header .lang a,header .lang span{padding:4px 7px!important;font-size:11px!import
 </button>
 <button type="button" class="show-sm" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-label="Menu" style="all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid rgba(46,51,59,.35);align-items:center;justify-content:center;color:#2E333B"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
 <button type="button" id="themeBtn" class="theme-btn" aria-label="Toggle dark and light mode" title="Dark / light mode"><svg class="ico-moon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><svg class="ico-sun" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
-<div class="lang" role="group" aria-label="Language" style="display:flex;align-items:center;border:1px solid rgba(46,51,59,.35);border-radius:999px;padding:3px"><a href="../" lang="ar" hreflang="ar" style="display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;color:#2E333B;font-weight:600;font-size:15px"><span class="lt">العربية</span></a><a href="./" lang="en" aria-current="true" style="display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:#FFFFFF;color:#2E333B;font-size:16px;font-weight:600;font-family:'Outfit',sans-serif"><span class="lt">English</span></a></div>
+<div class="lang" role="group" aria-label="Language" style="display:flex;align-items:center;border:1px solid rgba(46,51,59,.35);border-radius:999px;padding:3px"><a href="../" lang="ar" hreflang="ar" style="display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;color:#2E333B;font-weight:600;font-size:15px"><span class="lt">العربية</span></a><span lang="en" aria-current="true" style="display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:#FFFFFF;color:#2E333B;font-size:16px;font-weight:600;font-family:'Outfit',sans-serif"><span class="lt">English</span></span></div>
 </div>
 </div>
 </header>
@@ -315,7 +328,7 @@ header .lang a,header .lang span{padding:4px 7px!important;font-size:11px!import
 
 <!-- LIGHTBOX -->
 <sc-if value="{{lbOpen}}" hint-placeholder-val="{{false}}">
-<div role="dialog" aria-label="Photo gallery" style="position:fixed;inset:0;z-index:55;background:rgba(30,34,40,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;box-sizing:border-box;color:#FFFFFF">
+<div role="dialog" aria-label="Photo gallery" style="position:fixed;inset:0;z-index:55;background:#1E2228;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;box-sizing:border-box;color:#FFFFFF">
 <div style="width:100%;max-width:1200px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:19px;font-weight:500">{{lbTitle}}</span><span class="en" style="font-size:15px;color:#B4B9C2">{{lbPos}}</span><button type="button" onClick="{{lbClose}}" aria-label="Close" style="all:unset;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #454B55;font-size:19px">✕</button></div>
 <div style="position:relative;width:100%;max-width:1200px;flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
 <img src="{{lbSrc}}" alt="{{lbTitle}}" style="max-width:100%;max-height:72vh;object-fit:contain;display:block">
@@ -451,7 +464,7 @@ header .lang a,header .lang span{padding:4px 7px!important;font-size:11px!import
 </div>
 
 <div style="display:flex;flex-direction:column;gap:28px"><div style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center"><h2 style="margin:0;font-size:42px;font-weight:500">Specialised services</h2><span class="eb" style="color:#4B5160">Construction · Renovation · Maintenance</span></div><div class="cgrid" style="--b:300px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px"><div class="hov" style="background:#FFFFFF;border:1px solid #D9CDB4;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;"><div style="overflow:hidden;border-radius:22px"><img class="bw" src="../media/website/almutlaq-khobar/08.webp" alt="Pool construction" loading="lazy" style="width:100%;aspect-ratio:16 / 10;object-fit:cover;display:block"></div><div style="padding:28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;flex:1"><span class="en" style="font-size:13px;letter-spacing:.28em;color:#13866F">CONSTRUCTION</span><h3 style="margin:0;font-size:24px;font-weight:600">Pool construction</h3><ul class="pills"><li>Hotel, commercial, Olympic, residential, indoor, infinity and therapeutic</li><li>Design, drawings and coordination with the architect</li><li>Civil and structural works and waterproofing</li><li>Filtration, pumps and water treatment</li><li>Heat-pump and solar heating</li><li>Electrical, lighting and control systems</li><li>Tiling, mosaic and finishes</li><li>Testing, balancing, commissioning and handover</li></ul><a class="btn-s" href="#contact" style="margin-top:auto">Request this service</a></div></div><div class="hov" style="background:#FFFFFF;border:1px solid #D9CDB4;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;"><div style="overflow:hidden;border-radius:22px"><img class="bw" src="../media/website/park-in/02.webp" alt="Pool renovation and repair" loading="lazy" style="width:100%;aspect-ratio:16 / 10;object-fit:cover;display:block"></div><div style="padding:28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;flex:1"><span class="en" style="font-size:13px;letter-spacing:.28em;color:#13866F">RENOVATION</span><h3 style="margin:0;font-size:24px;font-weight:600">Pool renovation and repair</h3><ul class="pills"><li>We fix: leaks, cracked and loose tiles, failed waterproofing</li><li>We fix: cloudy water and high energy and chemical costs</li><li>We fix: old, faulty or noisy equipment</li><li>Inspection of structure, finishes and equipment</li><li>A proposal with a clear scope and upgrade options</li><li>Carrying out repairs, finishes and equipment works</li><li>Leak, pressure and water-quality testing</li><li>Optional scheduled maintenance contract</li></ul><a class="btn-s" href="#contact" style="margin-top:auto">Request this service</a></div></div><div class="hov" style="background:#FFFFFF;border:1px solid #D9CDB4;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;"><div style="overflow:hidden;border-radius:22px"><img class="bw" src="../media/website/dar-quba/10.webp" alt="Pool maintenance contracts" loading="lazy" style="width:100%;aspect-ratio:16 / 10;object-fit:cover;display:block"></div><div style="padding:28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;flex:1"><span class="en" style="font-size:13px;letter-spacing:.28em;color:#13866F">MAINTENANCE</span><h3 style="margin:0;font-size:24px;font-weight:600">Pool maintenance contracts</h3><ul class="pills"><li>Cleaning the surface, walls and floor</li><li>Water testing and chemical balancing</li><li>Filter cleaning and backwashing</li><li>Checking pumps, heating and dosing systems</li><li>Checking lighting and control systems</li><li>Early reporting of faults and spare parts</li><li>Covers jacuzzis, saunas, steam and fountains</li><li>Energy-saving upgrade proposals</li></ul><a class="btn-s" href="#contact" style="margin-top:auto">Request this service</a></div></div></div></div>
-<a class="btn-o" href="#contact" style="align-self:center">All services</a>
+<a class="btn-o" href="#services" style="align-self:center">All services</a>
 </div>
 </section>
 
@@ -924,7 +937,7 @@ class Component extends DCLogic {
     const HV = REELS.slice(1, 4);
     const heroDots = HV.map((_, i) => ({ style: 'display:block;height:4px;border-radius:4px;transition:width .4s;background:' + (S.hero === i ? '#F28C28;width:34px' : 'rgba(255,255,255,.5);width:14px') }));
     const menuLinks = [['#about','About us'],['#services','Services'],['#projects','Projects'],['#gallery','Gallery'],['#studio','Design your pool'],['#tenders','Tenders'],['#blog','Journal'],['#contact','Contact']].map(([href,label]) => ({ href, label }));
-    return { ...S, blogPrev: (e) => { const t = e.currentTarget.closest('section').querySelector('.btrack'); t.scrollBy({ left: -t.clientWidth * 0.8 }); }, blogNext: (e) => { const t = e.currentTarget.closest('section').querySelector('.btrack'); t.scrollBy({ left: t.clientWidth * 0.8 }); }, menuLinks, toggleMenu: () => this.setState({ menuOpen: !S.menuOpen }), closeMenu: () => this.setState({ menuOpen: false }), heroSrc: HV[S.hero][1], heroPoster: HV[S.hero][2], heroKey: 'h' + S.hero, heroDots, heroNext: () => this.setState({ hero: (S.hero + 1) % HV.length }), reels, reelSrc: REELS[S.reel][1], reelPoster: REELS[S.reel][2], gallery, galleryHome, galleryCount: gallery.length, projectsHome: projects, allProjects, pageOpen: !!S.page, pageGallery: S.page === 'gallery', pageProjects: S.page === 'projects', pageTitle: S.page === 'gallery' ? 'Gallery' : 'All projects', openAllGallery: () => this.setState({ page: 'gallery' }), openAllProjects: () => this.setState({ page: 'projects' }), closePage: () => this.setState({ page: null }),
+    return { ...S, blogPrev: (e) => { const t = e.currentTarget.closest('section').querySelector('.btrack'); t.scrollBy({ left: -t.clientWidth * 0.8 }); }, blogNext: (e) => { const t = e.currentTarget.closest('section').querySelector('.btrack'); t.scrollBy({ left: t.clientWidth * 0.8 }); }, menuLinks, toggleMenu: () => this.setState({ menuOpen: !S.menuOpen }), closeMenu: (e) => { this.setState({ menuOpen: false }); const a = e && e.currentTarget; const href = a && a.getAttribute && a.getAttribute('href'); if (href && href.charAt(0) === '#') { e.preventDefault(); setTimeout(() => { const t = document.querySelector(href); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.pushState(null, '', href); } }, 90); } }, heroSrc: HV[S.hero][1], heroPoster: HV[S.hero][2], heroKey: 'h' + S.hero, heroDots, heroNext: () => this.setState({ hero: (S.hero + 1) % HV.length }), reels, reelSrc: REELS[S.reel][1], reelPoster: REELS[S.reel][2], gallery, galleryHome, galleryCount: gallery.length, projectsHome: projects, allProjects, pageOpen: !!S.page, pageGallery: S.page === 'gallery', pageProjects: S.page === 'projects', pageTitle: S.page === 'gallery' ? 'Gallery' : 'All projects', openAllGallery: () => this.setState({ page: 'gallery' }), openAllProjects: () => this.setState({ page: 'projects' }), closePage: () => this.setState({ page: null }),
       lbOpen: !!L, lbTitle: L ? L.title : '', lbSrc: lbList[lbI] || '', lbPos: L ? (lbI + 1) + ' / ' + lbList.length : '', lbThumbs,
       lbClose: () => this.setState({ lb: null }), lbNext: () => go(1), lbPrev: () => go(-1),
       services, filters, projects, results, popular, opts, pv, spec, greeting, vTypes, vDays, vTimes, waVisit: link(visitTxt), visitSummary: vt[S.vType] + ' · ' + pickedDay.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + tm[S.vTime],
@@ -939,7 +952,7 @@ class Component extends DCLogic {
       noResults: !!S.q.trim() && results.length === 0, showPopular: !S.q.trim(), hasCorrection: !!sr.fix, correction: sr.fix,
       applyCorrection: () => this.setState({ q: sr.fix }),
       openSearch: () => { this.setState({ searchOpen: true }); setTimeout(() => this._si && this._si.focus(), 30); },
-      closeSearch: () => this.setState({ searchOpen: false }),
+      closeSearch: (e) => { this.setState({ searchOpen: false }); const a = e && e.currentTarget; const href = a && a.getAttribute && a.getAttribute('href'); if (href && href.charAt(0) === '#') { e.preventDefault(); setTimeout(() => { const t = document.querySelector(href); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.pushState(null, '', href); } }, 90); } },
       searchKey: (e) => { if (e.key === 'Escape') this.setState({ searchOpen: false }); if (e.key === 'Enter' && results[0]) { this.setState({ searchOpen: false }); location.hash = results[0].href; } },
       searchRef: (el) => { this._si = el; }, canvasRef: (el) => this.bindCanvas(el), setQ: on('q'),
       setName: on('name'), setPhone: on('phone'), setCity: on('city'), setCompany: on('company'), toggleConsent: () => this.setState({ consent: !S.consent }), setType: on('type'), setMsg: on('msg'),
@@ -956,6 +969,44 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 </script>
 <script>/* az-backend: also store the lead in the database when hosted with PHP/MySQL; WhatsApp still opens. On static hosting the fetch fails silently. */
 (function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('form.fld a[href*="wa.me"]');if(!a)return;var f=a.closest('form');var v=function(sel){var el=f.querySelector(sel);return el?el.value.trim():''};var ins=f.querySelectorAll('input');var payload={kind:'contact',lang:'en',name:ins[0]?ins[0].value.trim():'',phone:ins[1]?ins[1].value.trim():'',company:ins[2]?ins[2].value.trim():'',city:ins[3]?ins[3].value.trim():'',project_type:v('select'),details:v('textarea'),website:''};if(payload.name.length<2||payload.phone.replace(/\D/g,'').length<9)return;try{fetch('../api/submit.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(function(){});}catch(err){}});})();
+</script>
+<script>/* Scroll lock for overlays: photo lightbox, all-works page, search and menu.
+   Without this the homepage kept scrolling/rubber-banding underneath the open
+   overlay on touch devices. Locks the body in place (keeping the exact scroll
+   position), lets the overlay itself scroll, and restores the position on close.
+   Anchor links clicked inside an overlay (menu/search) still land on their section. */
+(function(){
+  var locked=false, savedY=0, savedHash='', pendingHash=null;
+  function overlayOpen(){ return !!document.querySelector('[role="dialog"],.drawer'); }
+  function lock(){
+    if(locked) return; locked=true;
+    savedY=window.scrollY||window.pageYOffset||0; savedHash=location.hash; pendingHash=null;
+    var bar=window.innerWidth-document.documentElement.clientWidth;
+    document.documentElement.classList.add('az-locked');
+    document.body.classList.add('az-locked');
+    document.body.style.top=(-savedY)+'px';
+    if(bar>0) document.body.style.paddingRight=bar+'px';
+  }
+  function unlock(){
+    if(!locked) return; locked=false;
+    document.documentElement.classList.remove('az-locked');
+    document.body.classList.remove('az-locked');
+    document.body.style.top=''; document.body.style.paddingRight='';
+    var target=pendingHash||(location.hash!==savedHash?location.hash:null);
+    pendingHash=null;
+    var el=target&&target.length>1?document.getElementById(decodeURIComponent(target.slice(1))):null;
+    if(el){ el.scrollIntoView(); }
+    else { window.scrollTo({top:savedY,left:0,behavior:'instant'}); }
+  }
+  function check(){ overlayOpen()?lock():unlock(); }
+  document.addEventListener('click',function(e){
+    if(!locked) return;
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(a&&a.closest('[role="dialog"],.drawer')) pendingHash=a.getAttribute('href');
+  },true);
+  if(window.MutationObserver) new MutationObserver(check).observe(document.body,{childList:true,subtree:true});
+  check();
+})();
 </script>
 </body>
 </html>
