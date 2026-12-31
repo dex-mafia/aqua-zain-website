@@ -7,6 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="media/website/videos/deam-night-1-poster.jpg" fetchpriority="high">
+<meta name="theme-color" content="#E8DCC4">
+<script>/* Theme: light/dark like the old site, visitor choice saved, first visit follows device */
+(function(){try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('aquazain-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#1F242B':'#E8DCC4';}catch(e){document.documentElement.dataset.theme='light';}})();</script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -88,6 +91,80 @@ html,body{overflow-x:clip}
 @media (max-width:400px){footer span[style*="gap:18px"]{flex-wrap:wrap}header .wrap{padding:0 12px!important;gap:6px!important}header img{height:44px!important}.lang a,.lang span{padding:5px 7px!important;font-size:12px!important}}
 /* fix: blog card title clipping + studio unit */
 .btrack{padding-inline:6px;scroll-padding-inline:6px}.bcard{box-sizing:border-box;min-width:0}.bcard>span{padding-inline:12px;box-sizing:border-box;overflow-wrap:break-word}
+
+/* ===== Dark mode (identity slate, same palette as the old site) + theme toggle ===== */
+.theme-btn{all:unset;cursor:pointer;width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(46,51,59,.35);display:flex;align-items:center;justify-content:center;color:#2E333B;box-sizing:border-box}
+.theme-btn:hover{border-color:#F28C28;color:#B5600F}
+.theme-btn:focus-visible{outline:2px solid #1ABC9C;outline-offset:2px}
+.theme-btn .ico-sun{display:none}
+html[data-theme="dark"] .theme-btn .ico-sun{display:block}
+html[data-theme="dark"] .theme-btn .ico-moon{display:none}
+@media (max-width:760px){
+header .wrap{gap:6px!important}
+header .wrap>div{gap:6px!important}
+header button[aria-label="بحث في الموقع"]{padding:0 10px!important;height:38px!important}
+header button[aria-label="القائمة"]{width:38px!important;height:38px!important}
+.theme-btn{width:38px;height:38px}
+header .lang a,header .lang span{padding:5px 7px!important;font-size:12px!important}
+}
+@media (max-width:400px){
+header .wrap{padding:0 10px!important;gap:4px!important}
+header .wrap>div{gap:4px!important}
+header img{height:40px!important}
+header button[aria-label="بحث في الموقع"]{padding:0 8px!important;height:34px!important}
+header button[aria-label="القائمة"]{width:34px!important;height:34px!important}
+.theme-btn{width:34px;height:34px}
+header .lang a,header .lang span{padding:4px 6px!important;font-size:11px!important}
+}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#1F242B!important;color:#F7F3EC}
+html[data-theme="dark"] ::selection{background:#1ABC9C;color:#1F242B}
+/* surfaces: light inline backgrounds -> slate scale */
+html[data-theme="dark"] [style*="background:#FFFFFF"],html[data-theme="dark"] [style*="background: rgb(255, 255, 255)"]{background-color:#2E333B!important}
+html[data-theme="dark"] [style*="background:#FBF8F2"],html[data-theme="dark"] [style*="background: rgb(251, 248, 242)"]{background-color:#1F242B!important}
+html[data-theme="dark"] [style*="background:#F3ECDF"],html[data-theme="dark"] [style*="background:#F7F3EC"],html[data-theme="dark"] [style*="background:#E8DCC4"],html[data-theme="dark"] [style*="background: rgb(243, 236, 223)"],html[data-theme="dark"] [style*="background: rgb(247, 243, 236)"],html[data-theme="dark"] [style*="background: rgb(232, 220, 196)"]{background-color:#262C34!important}
+html[data-theme="dark"] [style*="background:#6B7280"],html[data-theme="dark"] [style*="background: rgb(107, 114, 128)"]{background-color:#1B1F25!important}
+html[data-theme="dark"] [style*="background:linear-gradient(180deg,#FFFFFF"],html[data-theme="dark"] [style*="linear-gradient(180deg, rgb(255, 255, 255)"]{background:linear-gradient(180deg,#2E333B,#262C34)!important}
+html[data-theme="dark"] .drawer[style]{background-color:#262C34!important}
+/* client logos stay on white cards so the logos remain readable */
+html[data-theme="dark"] .mq [style*="background:#FFFFFF"],html[data-theme="dark"] .mq [style*="background: rgb(255, 255, 255)"]{background-color:#FFFFFF!important}
+/* text: dark inline colours -> light, muted stays clearly readable */
+html[data-theme="dark"] [style*="color:#2E333B"],html[data-theme="dark"] [style*="color:#1F2329"],html[data-theme="dark"] [style*="color: rgb(46, 51, 59)"],html[data-theme="dark"] [style*="color: rgb(31, 35, 41)"]{color:#F7F3EC!important}
+html[data-theme="dark"] [style*="color:#4B5160"],html[data-theme="dark"] [style*="color: rgb(75, 81, 96)"]{color:#C6CBD4!important}
+html[data-theme="dark"] [style*="color:#13866F"],html[data-theme="dark"] [style*="color: rgb(19, 134, 111)"]{color:#7FD8C6!important}
+html[data-theme="dark"] [style*="color:#B5600F"],html[data-theme="dark"] [style*="color: rgb(181, 96, 15)"]{color:#F28C28!important}
+html[data-theme="dark"] .eb{color:#7FD8C6!important}
+html[data-theme="dark"] #top .eb{color:#1ABC9C!important}
+html[data-theme="dark"] footer .eb{color:#FFFFFF!important}
+/* text on orange / light-tint badges keeps its dark colour */
+html[data-theme="dark"] [style*="background:#F28C28"],html[data-theme="dark"] [style*="background: rgb(242, 140, 40)"]{color:#2E333B!important}
+html[data-theme="dark"] [style*="background:#E6E8EC"],html[data-theme="dark"] [style*="background:#FBE1C6"],html[data-theme="dark"] [style*="background:#D6EFE8"],html[data-theme="dark"] [style*="background: rgb(230, 232, 236)"],html[data-theme="dark"] [style*="background: rgb(251, 225, 198)"],html[data-theme="dark"] [style*="background: rgb(214, 239, 232)"]{color:#1F2329!important}
+/* borders: beige lines -> soft beige on slate */
+html[data-theme="dark"] [style*="solid #E2D6BF"],html[data-theme="dark"] [style*="solid #E5DAC4"],html[data-theme="dark"] [style*="solid #D9CDB4"],html[data-theme="dark"] [style*="solid #EDE3D0"],html[data-theme="dark"] [style*="solid #EFE8DA"],html[data-theme="dark"] [style*="solid #CDBE9F"],html[data-theme="dark"] [style*="solid #C9BFA9"],html[data-theme="dark"] [style*="solid rgb(226, 214, 191)"],html[data-theme="dark"] [style*="solid rgb(229, 218, 196)"],html[data-theme="dark"] [style*="solid rgb(217, 205, 180)"],html[data-theme="dark"] [style*="solid rgb(237, 227, 208)"],html[data-theme="dark"] [style*="solid rgb(239, 232, 218)"],html[data-theme="dark"] [style*="solid rgb(205, 190, 159)"],html[data-theme="dark"] [style*="solid rgb(201, 191, 169)"]{border-color:rgba(232,220,196,.18)!important}
+html[data-theme="dark"] [style*="solid rgba(46,51,59,.35)"],html[data-theme="dark"] [style*="solid rgba(46, 51, 59, 0.35)"]{border-color:rgba(232,220,196,.3)!important}
+/* header */
+html[data-theme="dark"] header[style]{background:rgba(31,36,43,.97)!important;box-shadow:0 8px 24px rgba(0,0,0,.4)!important}
+html[data-theme="dark"] header img{content:url("media/logo-white-text.svg")}
+html[data-theme="dark"] header nav{color:#E8DCC4!important}
+html[data-theme="dark"] header button{color:#E8DCC4!important}
+html[data-theme="dark"] .theme-btn{border-color:rgba(232,220,196,.3);color:#F28C28!important}
+html[data-theme="dark"] .lang{border-color:rgba(232,220,196,.3)!important}
+html[data-theme="dark"] .lang a[aria-current]{background:#E8DCC4!important;color:#2E333B!important}
+html[data-theme="dark"] .lang>span{color:#C6CBD4!important}
+html[data-theme="dark"] .lang a span{color:#2E333B!important}
+/* components defined in CSS, not inline */
+html[data-theme="dark"] .pills li{background:#262C34!important;border-color:rgba(232,220,196,.18);color:#F7F3EC}
+html[data-theme="dark"] #services>.wrap>div:not(.cgrid) .pills li{background:#2E333B!important}
+html[data-theme="dark"] .btn-o{color:#F7F3EC;border-color:rgba(232,220,196,.45)}
+html[data-theme="dark"] .btn-o:hover{background:#F28C28;border-color:#F28C28;color:#2E333B}
+html[data-theme="dark"] .btn-s:hover{background:#E8DCC4;border-color:#E8DCC4;color:#2E333B}
+html[data-theme="dark"] .barr{background:#2E333B;border-color:rgba(232,220,196,.35);color:#F7F3EC}
+html[data-theme="dark"] .barr:hover{background:#F28C28;border-color:#F28C28;color:#2E333B}
+html[data-theme="dark"] .sug:hover,html[data-theme="dark"] .sug:focus{background:#2E333B}
+html[data-theme="dark"] .fld input,html[data-theme="dark"] .fld select,html[data-theme="dark"] .fld textarea{color:#F7F3EC;background:#262C34;border-color:rgba(232,220,196,.28)}
+html[data-theme="dark"] .fld ::placeholder{color:#9AA1AD}
+html[data-theme="dark"] .fld option{color:#F7F3EC;background:#262C34}
+html[data-theme="dark"] .fld input:focus,html[data-theme="dark"] .fld select:focus,html[data-theme="dark"] .fld textarea:focus{border-color:#1ABC9C}
 </style>
 </helmet>
 <div ref="{{rootRef}}" style="font-family:'IBM Plex Sans Arabic','Inter',sans-serif;color:#2E333B;background:#FBF8F2;width:100%">
@@ -106,6 +183,7 @@ html,body{overflow-x:clip}
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="hide-sm">بحث</span>
 </button>
 <button type="button" class="show-sm" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-label="القائمة" style="all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid rgba(46,51,59,.35);align-items:center;justify-content:center;color:#2E333B"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+<button type="button" id="themeBtn" class="theme-btn" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري"><svg class="ico-moon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><svg class="ico-sun" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
 <div class="lang" role="group" aria-label="اللغة" style="display:flex;align-items:center;border:1px solid rgba(46,51,59,.35);border-radius:999px;padding:3px"><a href="#top" aria-current="true" style="display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:#FFFFFF;color:#2E333B;font-weight:600;font-size:15px"><span class="lt">العربية</span></a><span lang="en" style="display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;color:#2E333B;font-size:16px;font-weight:600;font-family:'Outfit',sans-serif"><span class="lt">English</span></span></div>
 </div>
 </div>
@@ -810,6 +888,9 @@ class Component extends DCLogic {
       waQ: link('مرحباً، أبحث عن: ' + S.q) };
   }
 }
+</script>
+<script>/* Theme toggle: delegated so it survives template re-renders */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#themeBtn');if(!b)return;var t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('aquazain-theme',t);}catch(err){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#1F242B':'#E8DCC4';});
 </script>
 </body>
 </html>
