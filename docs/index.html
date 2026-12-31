@@ -14,6 +14,25 @@
 <script>/* Theme: light/dark like the old site, visitor choice saved, first visit follows device */
 (function(){try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('aquazain-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#1F242B':'#E8DCC4';}catch(e){document.documentElement.dataset.theme='light';}})();</script>
 <script src="./support.js"></script>
+<style id="az-pages-css">/* az-pages: each menu category opens as its own page (like the old site), not a scroll on the home screen */
+html[data-az-page="about"] section:not(#about):not(#team):not(#certs),
+html[data-az-page="services"] section:not(#services):not(#eco),
+html[data-az-page="projects"] section:not(#projects):not(#gallery),
+html[data-az-page="studio"] section:not(#studio),
+html[data-az-page="tenders"] section:not(#tenders):not(#certs),
+html[data-az-page="blog"] section:not(#blog),
+html[data-az-page="contact"] section:not(#contact){display:none!important}
+html[data-az-page="about"] header nav a[href="#about"],html[data-az-page="services"] header nav a[href="#services"],
+html[data-az-page="projects"] header nav a[href="#projects"],html[data-az-page="studio"] header nav a[href="#studio"],
+html[data-az-page="tenders"] header nav a[href="#tenders"],html[data-az-page="blog"] header nav a[href="#blog"],
+html[data-az-page="contact"] header nav a[href="#contact"]{color:#13866F!important}
+html[data-theme="dark"][data-az-page="about"] header nav a[href="#about"],html[data-theme="dark"][data-az-page="services"] header nav a[href="#services"],
+html[data-theme="dark"][data-az-page="projects"] header nav a[href="#projects"],html[data-theme="dark"][data-az-page="studio"] header nav a[href="#studio"],
+html[data-theme="dark"][data-az-page="tenders"] header nav a[href="#tenders"],html[data-theme="dark"][data-az-page="blog"] header nav a[href="#blog"],
+html[data-theme="dark"][data-az-page="contact"] header nav a[href="#contact"]{color:#1ABC9C!important}
+</style>
+<script id="az-pages-early">/* set the page before first paint so a shared #projects link opens on the projects page */
+(function(){var p=(location.hash||'').slice(1);var map={about:'about',services:'services',projects:'projects',gallery:'projects',studio:'studio',eco:'services',tenders:'tenders',team:'about',certs:'about',blog:'blog',contact:'contact'};if(/^svc-\d+$/.test(p))p='services';else p=map[p]||'home';document.documentElement.dataset.azPage=p;})();</script>
 </head>
 <body>
 <x-dc>
@@ -985,6 +1004,53 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   },true);
   if(window.MutationObserver) new MutationObserver(check).observe(document.body,{childList:true,subtree:true});
   check();
+})();
+</script>
+<script>/* az-pages: menu/CTA links open their own page view (old-site behaviour).
+   Home shows everything; a category page shows only its sections under the
+   same header/footer. Hash keeps back/forward and shared links working. */
+(function(){
+  var PAGES={about:1,services:1,projects:1,studio:1,tenders:1,blog:1,contact:1};
+  var SUB={gallery:'projects',eco:'services',team:'about',certs:'about'};
+  var TITLES={ar:{home:'أكوا زين | الصفحة الرئيسية',about:'من نحن | أكوا زين',services:'خدماتنا | أكوا زين',projects:'المشاريع | أكوا زين',studio:'صمّم مسبحك | أكوا زين',tenders:'المناقصات | أكوا زين',blog:'المدونة | أكوا زين',contact:'تواصل معنا | أكوا زين'},
+              en:{home:'Aqua Zain | Home',about:'About Us | Aqua Zain',services:'Our Services | Aqua Zain',projects:'Projects | Aqua Zain',studio:'Design Your Pool | Aqua Zain',tenders:'Tenders | Aqua Zain',blog:'Blog | Aqua Zain',contact:'Contact Us | Aqua Zain'}};
+  function pageOf(id){
+    if(!id||id==='top')return 'home';
+    if(PAGES[id])return id;
+    if(SUB[id])return SUB[id];
+    if(/^svc-\d+$/.test(id))return 'services';
+    return null;
+  }
+  function apply(id,scroll){
+    var page=pageOf(id); if(page===null)return false;
+    document.documentElement.dataset.azPage=page;
+    var lang=(document.documentElement.lang||'ar').slice(0,2)==='en'?'en':'ar';
+    document.title=TITLES[lang][page];
+    /* keep the language switch on the same page */
+    document.querySelectorAll('a[href^="en/"],a[href^="../"]').forEach(function(a){
+      var base=a.getAttribute('href').split('#')[0];
+      if(base==='en/'||base==='../')a.setAttribute('href',base+(page==='home'?'':'#'+page));
+    });
+    if(scroll){
+      var sub=(id&&id!==page&&id!=='top')?document.getElementById(id):null;
+      requestAnimationFrame(function(){
+        if(sub)sub.scrollIntoView({behavior:'instant',block:'start'});
+        else window.scrollTo({top:0,left:0,behavior:'instant'});
+      });
+    }
+    return true;
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a)return;
+    var id=a.getAttribute('href').slice(1);
+    if(pageOf(id)===null)return;
+    e.preventDefault();
+    var hash=id==='top'?'':'#'+id;
+    if(location.hash!==hash)history.pushState(null,'',hash||location.pathname+location.search);
+    apply(id,true);
+  },true);
+  window.addEventListener('hashchange',function(){apply(location.hash.slice(1),true);});
+  apply(location.hash.slice(1),!!location.hash);
 })();
 </script>
 </body>
