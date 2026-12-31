@@ -906,5 +906,8 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 <script>/* WhatsApp float steps aside while the stats strip is on screen so it never covers the numbers */
 (function(){var bound=null;function bind(){var f=document.querySelector('.wa-float'),s=document.querySelector('.stats');if(!f||!s||bound===f)return;bound=f;new IntersectionObserver(function(es){f.classList.toggle('wa-hide',es[0].isIntersecting);},{threshold:.15}).observe(s);}bind();setInterval(bind,800);})();
 </script>
+<script>/* az-backend: also store the lead in the database when hosted with PHP/MySQL; WhatsApp still opens. On static hosting the fetch fails silently. */
+(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('form.fld a[href*="wa.me"]');if(!a)return;var f=a.closest('form');var v=function(sel){var el=f.querySelector(sel);return el?el.value.trim():''};var ins=f.querySelectorAll('input');var payload={kind:'contact',lang:'ar',name:ins[0]?ins[0].value.trim():'',phone:ins[1]?ins[1].value.trim():'',company:ins[2]?ins[2].value.trim():'',city:ins[3]?ins[3].value.trim():'',project_type:v('select'),details:v('textarea'),website:''};if(payload.name.length<2||payload.phone.replace(/\D/g,'').length<9)return;try{fetch('api/submit.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(function(){});}catch(err){}});})();
+</script>
 </body>
 </html>
