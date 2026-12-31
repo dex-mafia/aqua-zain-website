@@ -77,6 +77,11 @@ footer a:hover,header nav a:hover{color:#F28C28}
 @media (max-width:760px){.vbox{padding:24px 16px!important;border-radius:28px!important}.vg3{grid-template-columns:1fr!important}.vg6{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media (max-width:760px){.certs{gap:8px!important}.certs>div{padding:16px 6px!important;gap:5px!important;border-radius:18px!important}.certs .en:first-child{font-size:16px!important}.certs>div>span:last-child{font-size:12.5px!important;line-height:1.5}}
 .btrack{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 4px 12px;scrollbar-width:none}.btrack::-webkit-scrollbar{display:none}.barr{all:unset;cursor:pointer;width:52px;height:52px;border-radius:50%;border:1.5px solid #2E333B;display:flex;align-items:center;justify-content:center;color:#2E333B;background:#FFFFFF;transition:.2s}.barr:hover{background:#F28C28;border-color:#F28C28;transform:translateY(-2px)}
+
+/* fix: white edge on the left (header overflowed between 761-1023px, RTL pushed page sideways) */
+html,body{overflow-x:clip}
+@media (max-width:1023px){.hide-sm{display:none!important}.show-sm{display:flex!important}.lang .lt{display:none}.lang a{padding:7px 9px!important}header .wrap{height:72px!important;padding:0 20px}header img{height:52px!important}}
+@media (max-width:400px){footer span[style*="gap:18px"]{flex-wrap:wrap}}
 </style>
 </helmet>
 <div ref="{{rootRef}}" style="font-family:'IBM Plex Sans Arabic','Inter',sans-serif;color:#2E333B;background:#FBF8F2;width:100%">
