@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="media/website/videos/deam-night-1-poster.jpg" fetchpriority="high">
 <meta name="theme-color" content="#E8DCC4">
+<link rel="alternate" hreflang="ar" href="./">
+<link rel="alternate" hreflang="en" href="en/">
 <script>/* Theme: light/dark like the old site, visitor choice saved, first visit follows device */
 (function(){try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('aquazain-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#1F242B':'#E8DCC4';}catch(e){document.documentElement.dataset.theme='light';}})();</script>
 <script src="./support.js"></script>
@@ -155,6 +157,8 @@ html[data-theme="dark"] .theme-btn{background:#F28C28;border-color:#F28C28;color
 html[data-theme="dark"] .lang{border-color:rgba(232,220,196,.3)!important}
 html[data-theme="dark"] .lang a[aria-current]{background:#E8DCC4!important;color:#2E333B!important}
 html[data-theme="dark"] .lang>span{color:#C6CBD4!important}
+html[data-theme="dark"] .lang a:not([aria-current]){color:#C6CBD4!important}
+html[data-theme="dark"] .lang a:not([aria-current]) .lt{color:#C6CBD4!important}
 html[data-theme="dark"] .lang a span{color:#2E333B!important}
 /* components defined in CSS, not inline */
 html[data-theme="dark"] .pills li{background:#262C34!important;border-color:rgba(232,220,196,.18);color:#F7F3EC}
@@ -188,7 +192,7 @@ html[data-theme="dark"] .fld input:focus,html[data-theme="dark"] .fld select:foc
 </button>
 <button type="button" class="show-sm" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-label="القائمة" style="all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid rgba(46,51,59,.35);align-items:center;justify-content:center;color:#2E333B"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
 <button type="button" id="themeBtn" class="theme-btn" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري"><svg class="ico-moon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><svg class="ico-sun" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
-<div class="lang" role="group" aria-label="اللغة" style="display:flex;align-items:center;border:1px solid rgba(46,51,59,.35);border-radius:999px;padding:3px"><a href="#top" aria-current="true" style="display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:#FFFFFF;color:#2E333B;font-weight:600;font-size:15px"><span class="lt">العربية</span></a><span lang="en" style="display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;color:#2E333B;font-size:16px;font-weight:600;font-family:'Outfit',sans-serif"><span class="lt">English</span></span></div>
+<div class="lang" role="group" aria-label="اللغة" style="display:flex;align-items:center;border:1px solid rgba(46,51,59,.35);border-radius:999px;padding:3px"><a href="#top" aria-current="true" style="display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:#FFFFFF;color:#2E333B;font-weight:600;font-size:15px"><span class="lt">العربية</span></a><a href="en/" lang="en" hreflang="en" style="display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;color:#2E333B;font-size:16px;font-weight:600;font-family:'Outfit',sans-serif"><span class="lt">English</span></a></div>
 </div>
 </div>
 </header>
