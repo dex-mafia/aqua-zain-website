@@ -36,6 +36,29 @@ html[data-theme="dark"][data-az-page="contact"] header nav a[href="#contact"]{co
 </style>
 <script id="az-pages-early">/* set the page before first paint so a shared #projects link opens on the projects page */
 (function(){var p=(location.hash||'').slice(1);var map={about:'about',services:'services',projects:'projects',gallery:'projects',studio:'studio',eco:'services',tenders:'tenders',team:'about',certs:'about',blog:'blog',contact:'contact'};if(/^svc-\d+$/.test(p))p='services';else p=map[p]||'home';document.documentElement.dataset.azPage=p;})();</script>
+<style id="az-fix-gallery-lb">/* fix: home button + gallery header squeeze, lightbox title/arrows clipping on mobile */
+.page-home{white-space:nowrap;flex:none}
+.page-ttl{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page-sp{flex:none}
+.lb-head{flex:none;gap:12px}
+.lb-ttl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-pos{flex:none;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.lb-x{flex:none;border-radius:50%!important}
+.lb-stage{min-height:0}
+.lb-img{max-height:100%!important}
+.lb-nav{z-index:2;border-radius:50%!important;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.lb-thumbs{flex:none}
+@media (max-width:760px){
+.page-head{gap:10px!important;min-height:64px!important}
+.page-sp{display:none!important}
+.page-ttl{font-size:18px!important}
+.page-home{padding:8px 14px!important;font-size:15px!important;gap:6px!important}
+.lb-box{padding:14px!important;gap:12px!important}
+.lb-ttl{font-size:17px!important}
+.lb-nav{width:44px!important;height:44px!important;margin-top:-22px!important;font-size:20px!important}
+.lb-x{width:40px!important;height:40px!important}
+}
+</style>
 </head>
 <body>
 <x-dc>
@@ -317,10 +340,10 @@ body.az-locked{position:fixed;left:0;right:0;width:100%;box-sizing:border-box;ov
 <sc-if value="{{pageOpen}}" hint-placeholder-val="{{false}}">
 <div role="dialog" aria-label="{{pageTitle}}" style="position:fixed;inset:0;z-index:45;background:#FBF8F2;overflow-y:auto;color:#2E333B">
 <div style="position:sticky;top:0;z-index:2;background:#6B7280;border-bottom:3px solid #F28C28;color:#FFFFFF">
-<div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px">
-<button type="button" onClick="{{closePage}}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;padding:10px 18px;border:1.5px solid rgba(255,255,255,.6);border-radius:999px">← Home</button>
-<span style="font-size:20px;font-weight:700">{{pageTitle}}</span>
-<span style="width:110px"></span>
+<div class="wrap page-head" style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px;padding-top:10px;padding-bottom:10px;box-sizing:border-box">
+<button type="button" class="page-home" onClick="{{closePage}}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;padding:10px 18px;border:1.5px solid rgba(255,255,255,.6);border-radius:999px">← Home</button>
+<span class="page-ttl" style="font-size:20px;font-weight:700">{{pageTitle}}</span>
+<span class="page-sp" style="width:118px"></span>
 </div>
 </div>
 <div class="wrap" style="padding-top:48px;padding-bottom:80px;display:flex;flex-direction:column;gap:28px;text-align:center">
@@ -347,14 +370,14 @@ body.az-locked{position:fixed;left:0;right:0;width:100%;box-sizing:border-box;ov
 
 <!-- LIGHTBOX -->
 <sc-if value="{{lbOpen}}" hint-placeholder-val="{{false}}">
-<div role="dialog" aria-label="Photo gallery" style="position:fixed;inset:0;z-index:55;background:#1E2228;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;box-sizing:border-box;color:#FFFFFF">
-<div style="width:100%;max-width:1200px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:19px;font-weight:500">{{lbTitle}}</span><span class="en" style="font-size:15px;color:#B4B9C2">{{lbPos}}</span><button type="button" onClick="{{lbClose}}" aria-label="Close" style="all:unset;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #454B55;font-size:19px">✕</button></div>
-<div style="position:relative;width:100%;max-width:1200px;flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
-<img src="{{lbSrc}}" alt="{{lbTitle}}" style="max-width:100%;max-height:72vh;object-fit:contain;display:block">
-<button type="button" onClick="{{lbNext}}" aria-label="Next photo" style="all:unset;cursor:pointer;position:absolute;right:0;top:50%;margin-top:-26px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:rgba(46,51,59,.8);border:1px solid #454B55;font-size:22px">›</button>
-<button type="button" onClick="{{lbPrev}}" aria-label="Previous photo" style="all:unset;cursor:pointer;position:absolute;left:0;top:50%;margin-top:-26px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:rgba(46,51,59,.8);border:1px solid #454B55;font-size:22px">‹</button>
+<div role="dialog" aria-label="Photo gallery" class="lb-box" style="position:fixed;inset:0;z-index:55;background:#1E2228;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;box-sizing:border-box;color:#FFFFFF">
+<div class="lb-head" style="width:100%;max-width:1200px;display:flex;justify-content:space-between;align-items:center"><span class="lb-ttl" style="font-size:19px;font-weight:500">{{lbTitle}}</span><span class="en lb-pos" style="font-size:15px;color:#B4B9C2">{{lbPos}}</span><button type="button" class="lb-x" onClick="{{lbClose}}" aria-label="Close" style="all:unset;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #454B55;font-size:19px">✕</button></div>
+<div class="lb-stage" style="position:relative;width:100%;max-width:1200px;flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
+<img class="lb-img" src="{{lbSrc}}" alt="{{lbTitle}}" style="max-width:100%;max-height:100%;object-fit:contain;display:block">
+<button type="button" class="lb-nav" onClick="{{lbNext}}" aria-label="Next photo" style="all:unset;cursor:pointer;position:absolute;right:10px;top:50%;margin-top:-26px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:rgba(30,34,40,.88);border:1.5px solid rgba(26,188,156,.65);font-size:22px">›</button>
+<button type="button" class="lb-nav" onClick="{{lbPrev}}" aria-label="Previous photo" style="all:unset;cursor:pointer;position:absolute;left:10px;top:50%;margin-top:-26px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:rgba(30,34,40,.88);border:1.5px solid rgba(26,188,156,.65);font-size:22px">‹</button>
 </div>
-<div style="display:flex;gap:8px;overflow-x:auto;max-width:1200px;width:100%;padding-bottom:4px"><sc-for list="{{lbThumbs}}" as="t" hint-placeholder-count="6"><button type="button" onClick="{{t.pick}}" aria-label="photo" style="{{t.style}}"><img src="{{t.src}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></button></sc-for></div>
+<div class="lb-thumbs" style="display:flex;gap:8px;overflow-x:auto;max-width:1200px;width:100%;padding:2px 2px 6px;box-sizing:border-box"><sc-for list="{{lbThumbs}}" as="t" hint-placeholder-count="6"><button type="button" onClick="{{t.pick}}" aria-label="photo" style="{{t.style}}"><img src="{{t.src}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></button></sc-for></div>
 </div>
 </sc-if>
 
