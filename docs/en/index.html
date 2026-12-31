@@ -59,6 +59,13 @@ html[data-theme="dark"][data-az-page="contact"] header nav a[href="#contact"]{co
 .lb-x{width:40px!important;height:40px!important}
 }
 </style>
+<style id="az-tap-smooth">/* smooth taps: no transparent square / focus box around buttons and icons when pressed */
+*{-webkit-tap-highlight-color:transparent}
+a,button,[role="button"],input,select,textarea,label{-webkit-tap-highlight-color:transparent}
+a:focus,button:focus,[role="button"]:focus,a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:none!important}
+@media (hover:hover) and (pointer:fine){a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:2px solid #1ABC9C!important;outline-offset:2px}}
+button,[role="button"]{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+</style>
 </head>
 <body>
 <x-dc>
